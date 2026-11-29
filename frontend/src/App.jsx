@@ -7,6 +7,7 @@ import RideResult from './components/RideResult'
 import SavedRides from './components/SavedRides'
 import ServerSettings from './components/ServerSettings'
 import MapPage from './components/MapPage'
+import Logo from './components/Logo'
 import { requestMotionPermission, useMotion } from './hooks/useMotion'
 import { requestLocationPermission, useGeolocation } from './hooks/useGeolocation'
 import { useWakeLock } from './hooks/useWakeLock'
@@ -429,7 +430,10 @@ export default function App() {
     <div className={`app${dark ? ' dark' : ''}`}>
       <header className="bar">
         <div className="bar-inner">
-          <span className="brand">SmoothRoute</span>
+          <span className="brand">
+            <Logo />
+            <span>SmoothRoute</span>
+          </span>
           {!recording &&
             (screen === 'map' ? (
               <button className="textbtn" onClick={() => setScreen('record')}>Recorder</button>

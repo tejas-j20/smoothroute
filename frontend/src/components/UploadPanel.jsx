@@ -8,6 +8,7 @@ export default function UploadPanel({ result, apiBase, deviceId, onUploaded }) {
   const [state, setState] = useState({ busy: false, error: '', done: null })
   const { items, skipped } = buildUploadItems(result, deviceId)
   const earlier = result.uploaded
+  const handHeld = result.meta && result.meta.mount === 'hand'
 
   const upload = async () => {
     setState({ busy: true, error: '', done: null })
@@ -36,6 +37,12 @@ export default function UploadPanel({ result, apiBase, deviceId, onUploaded }) {
       </p>
 
       {!apiBase && <Alert>Set the server address first.</Alert>}
+      {handHeld && (
+        <Alert>
+          This trip was recorded with the phone in your hand. Hand movement adds false bumps and
+          hides real ones, so it is better not to put it on the shared map.
+        </Alert>
+      )}
 
       <button className="primary" onClick={upload} disabled={state.busy || !apiBase || items.length === 0}>
         {state.busy ? 'Uploading. A sleeping server can take a minute.' : 'Upload to the server'}

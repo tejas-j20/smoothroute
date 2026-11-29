@@ -14,13 +14,16 @@ export default function PermissionScreen({ perm, busy, onAllow, children }) {
       <section>
         <h1>Record road roughness with your phone</h1>
         <p>
-          Fix the phone in the vehicle and ride. The page reads the motion sensor and GPS, finds
-          the bumps, and lets you share them on a map.
+          Mount the phone firmly in your vehicle and travel as usual. The page reads the motion
+          sensor and GPS, finds the bumps, and lets you share them on a map.
         </p>
         <p>
-          <b>Saved:</b> motion, location, speed and time. <b>Never saved:</b> camera, microphone,
-          your name or number. Nothing leaves the phone until you upload a ride.
+          A mounted phone moves with the vehicle, so the readings describe the road. In your hand
+          it adds its own movement and gives false bumps.
         </p>
+        <p><b>Saved:</b> motion, location, speed and time.</p>
+        <p><b>Never saved:</b> camera, microphone, your name or number.</p>
+        <p>Nothing leaves the phone until you choose to upload.</p>
       </section>
 
       {insecure && (
