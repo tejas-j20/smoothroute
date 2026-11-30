@@ -122,3 +122,8 @@ details > div { display: flex; flex-direction: column; gap: 12px; }
 .map .leaflet-tile-pane { filter: grayscale(1) contrast(.9) brightness(1.05); }
 
 .textbtn.bad { color: var(--red); }
+
+/* server status next to "Server address" */
+.server-none, .server-waking { color: var(--muted); font-weight: 500; }
+.server-ready { color: #2E7D4F; font-weight: 700; }
+.server-down { color: var(--red); font-weight: 700; }

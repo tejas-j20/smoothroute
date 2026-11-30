@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { checkHealth } from '../utils/api'
 import { isInsecure, normalizeBase } from '../utils/serverSettings'
 import { Alert } from './ui'
@@ -7,6 +7,31 @@ import { Alert } from './ui'
 export default function ServerSettings({ apiBase, onChange }) {
   const [text, setText] = useState(apiBase)
   const [status, setStatus] = useState({ bad: false, message: '' })
+
+  // As soon as a server address is known, ping the server in the background. A sleeping free
+  // server starts waking up while you are still reading the first screen.
+  const [check, setCheck] = useState({ base: '', state: 'waking' })
+  useEffect(() => {
+    if (!apiBase) return undefined
+    let cancelled = false
+    checkHealth(apiBase)
+      .then(() => {
+        if (!cancelled) setCheck({ base: apiBase, state: 'ready' })
+      })
+      .catch(() => {
+        if (!cancelled) setCheck({ base: apiBase, state: 'down' })
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [apiBase])
+  const serverState = !apiBase ? 'none' : check.base === apiBase ? check.state : 'waking'
+  const stateText = {
+    none: 'not set',
+    waking: 'waking up',
+    ready: 'connected',
+    down: 'not reachable',
+  }[serverState]
 
   const typed = normalizeBase(text)
 
@@ -40,7 +65,7 @@ export default function ServerSettings({ apiBase, onChange }) {
       <details open={!apiBase}>
         <summary>
           <span>Server address</span>
-          <span className="muted">{apiBase ? 'set' : 'not set'}</span>
+          <span className={`server-${serverState}`}>{stateText}</span>
         </summary>
         <div>
           <p className="muted small">
